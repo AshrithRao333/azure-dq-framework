@@ -1,0 +1,16 @@
+{
+  "thresholds": {
+    "completeness": 95.0,
+    "accuracy":     90.0,
+    "consistency":  95.0,
+    "uniqueness":   99.0,
+    "timeliness":   90.0,
+    "overall":      92.0
+  },
+  "severity_levels": {
+    "critical": 70.0,
+    "warning":  85.0,
+    "info":     95.0
+  },
+  "alert_channels": ["log", "console"]
+}

@@ -1,0 +1,35 @@
+{
+  "dataset": "financial_transactions",
+  "columns": {
+    "transaction_id":   { "required": true, "unique": true },
+    "account_id":       { "required": true },
+    "amount":           { "required": true, "min": 0.01, "max": 1000000.00 },
+    "transaction_type": { "required": true, "allowed_values": ["DEBIT", "CREDIT", "TRANSFER"] },
+    "status":           { "required": true, "allowed_values": ["COMPLETED", "PENDING", "FAILED"] },
+    "currency":         { "required": true, "allowed_values": ["USD", "EUR", "GBP"] },
+    "merchant_name":    { "required": false },
+    "transaction_date": { "required": true, "max_age_hours": 48 },
+    "created_at":       { "required": true }
+  },
+  "consistency_rules": [
+    {
+      "rule": "debit_amount_positive",
+      "description": "DEBIT transactions must have amount > 0",
+      "condition": "transaction_type == 'DEBIT'",
+      "check": "amount > 0"
+    },
+    {
+      "rule": "failed_no_merchant",
+      "description": "FAILED transactions should not have a merchant name",
+      "condition": "status == 'FAILED'",
+      "check": "merchant_name.isna() or merchant_name == ''"
+    }
+  ],
+  "dimension_weights": {
+    "completeness": 0.25,
+    "accuracy":     0.25,
+    "consistency":  0.20,
+    "uniqueness":   0.20,
+    "timeliness":   0.10
+  }
+}
